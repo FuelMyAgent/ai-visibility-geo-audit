@@ -1,6 +1,6 @@
 # Prompt set design
 
-The rank tracker and the citation monitor measure whatever prompts you send. A good prompt set is the difference between a number the user can act on and noise. Build it once per brand, show it to the user, and reuse it unchanged on every later run.
+The rank tracker measures whatever prompts you send. A good prompt set is the difference between a number the user can act on and noise. Build it once per brand, show it to the user, and reuse it unchanged on every later run.
 
 ## 1. Collect the inputs
 
@@ -8,8 +8,8 @@ From the conversation, the user's site, or a quick question, establish:
 
 - **Brand name** as buyers write it (`brandName`). If the name is a common word (Notion, Monday, Square, Slack), note that mention matching is plain text matching and plan to read `mention_context`.
 - **Brand domain** (`brandDomain`), registrable domain only: `notion.so`, not `https://www.notion.so/product`.
-- **Category** in buyer language (`industry`): "note-taking apps for teams", not "productivity SaaS". This string also drives the brand reach checker, so keep it stable.
-- **Competitors**: 2 to 5 brands the user actually loses deals to, with their domains. If the user names none, propose the three most obvious ones and ask them to confirm; wrong competitors make `position` and `share_of_voice` meaningless.
+- **Category** in buyer language (`industry`): "note-taking apps for teams", not "productivity SaaS". The quick look's single prompt is written from it ("What are the best <category> for <audience>?"), so keep the wording stable.
+- **Competitors**: 2 to 5 brands the user actually loses deals to, with their domains. The names go in `competitors`; the domains go in `competitorDomains` on a Full run, so the citation results show which competitor sites the engines cite. If the user names none, propose the three most obvious ones and ask them to confirm; wrong competitors make `position` and `share_of_voice` meaningless.
 - **Market and language**: where the buyers are. Prompts are written in the buyers' language.
 
 ## 2. Write 10 to 20 prompts across five intents
@@ -37,7 +37,8 @@ Present the prompts as a numbered list grouped by intent, with the competitor li
 
 ## 4. Keep runs comparable
 
-- Reuse the exact same `prompts`, `platforms`, `competitors`, `industry` and `trackingId` on every later run. The Actors store history per `trackingId`; changing a prompt breaks its history line.
+- Reuse the exact same `prompts`, `platforms`, `competitors`, `competitorDomains`, `industry` and `trackingId` on every later run. The Actor stores history per `trackingId`; changing a prompt breaks its history line.
+- Keep the depth the same too. Citation changes (`new_domains`, `lost_domains`, `citation_status`) compare against the previous run with the same `trackingId`, so a mention-only run between two Full runs leaves a gap in the citation history.
 - Add new prompts at the end rather than replacing old ones, and note the date they were added.
 - Run on the same weekday and roughly the same time; engines update their indexes and models on their own schedules.
 - A single run is a snapshot. Call a change a trend only after the same direction appears in two consecutive runs or the `position_change` is 2 or more.
@@ -48,5 +49,6 @@ Present the prompts as a numbered list grouped by intent, with the competitor li
 - **Visibility score** (rank tracker `SUMMARY.visibility_score`): percent of checks that mentioned the brand. Under 20 means invisible, 20 to 50 means present but losing, over 50 means established, in this prompt set.
 - **Average position** 1 to 2 means the engines lead with the brand; 3 or more means it is listed after competitors.
 - **Share of voice** is the brand's share of all tracked-brand mentions in the answer, so it only compares against the competitors sent.
-- **Citation rate** (citation monitor `SUMMARY.brand_citation_rate`) is the percent of answers that linked to the brand's domain. Mentions without citations usually mean the engines know the brand from third-party pages, not from the brand's own site; that points to the GEO site audit.
-- **Citation gap domains** are the sites the engines trust for this category instead of the brand's site. Getting mentioned or published on those is the fastest route to citations.
+- **Citation rate** (`SUMMARY.citation_rate`, Full depth only) is the percent of answers that cited the brand's domain. Mentions without citations usually mean the engines know the brand from third-party pages, not from the brand's own site; that points to the GEO site audit.
+- **Citation gap domains** (`SUMMARY.citation_gap_domains`) are the sites the engines trust for this category instead of the brand's site. Getting mentioned or published on those is the fastest route to citations.
+- **GEO score** (`SUMMARY.geo_score`, 0 to 100) weights visibility 25 percent, citations 20, sentiment 15, position 20 and prompt coverage 20; `score_breakdown` shows each part. Report it from a Full run only. In a mention-only run the citation and sentiment parts have no data behind them, so lead with the visibility score instead.

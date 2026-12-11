@@ -9,9 +9,9 @@
     {
       "name": "ai-visibility-geo-audit",
       "source": "./",
-      "description": "AI Visibility Tracker & GEO Audit: brand mentions, rank and citations in ChatGPT, Gemini, Perplexity and Claude, Google AI Overview checks and page audits, inside Claude. Pay per check on Apify.",
+      "description": "AI Visibility Tracker & GEO Audit: brand mentions, rank and citations in ChatGPT, Gemini, Perplexity and Claude, Google AI Overview and AI Mode checks, page and store audits, inside Claude. Pay per check on Apify.",
       "category": "productivity",
-      "tags": ["ai visibility", "geo", "aeo", "brand monitoring", "ai search", "seo", "content audit", "marketing"]
+      "tags": ["ai visibility", "geo", "aeo", "brand monitoring", "ai search", "ai overview", "seo", "content audit", "agentic commerce", "marketing"]
     }
   ]
 }

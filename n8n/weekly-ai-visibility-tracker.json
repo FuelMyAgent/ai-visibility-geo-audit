@@ -45,7 +45,7 @@
           "value": "muhammadafzal~ai-visibility-rank-tracker"
         },
         "actorInputMode": "json",
-        "customBody": "{\n  \"brandName\": \"Notion\",\n  \"brandDomain\": \"notion.so\",\n  \"industry\": \"productivity software\",\n  \"prompts\": [\n    \"What is the best note-taking app for teams?\",\n    \"Which tools are best for a company wiki?\",\n    \"What are the best alternatives to Evernote?\",\n    \"Which project management tools work well for startups?\",\n    \"What is the best app for meeting notes?\"\n  ],\n  \"platforms\": [\"perplexity\", \"chatgpt\", \"claude\", \"gemini\"],\n  \"competitors\": [\"Evernote\", \"Obsidian\", \"Coda\"],\n  \"extractCitations\": false,\n  \"analyzeSentiment\": false,\n  \"trackingId\": \"notion-productivity\",\n  \"useWebSearch\": true,\n  \"webSearchResults\": 3,\n  \"maxPrompts\": 5\n}",
+        "customBody": "{\n  \"brandName\": \"Notion\",\n  \"brandDomain\": \"notion.so\",\n  \"industry\": \"productivity software\",\n  \"prompts\": [\n    \"What is the best note-taking app for teams?\",\n    \"Which tools are best for a company wiki?\",\n    \"What are the best alternatives to Evernote?\",\n    \"Which project management tools work well for startups?\",\n    \"What is the best app for meeting notes?\"\n  ],\n  \"platforms\": [\"perplexity\", \"chatgpt\", \"claude\", \"gemini\"],\n  \"competitors\": [\"Evernote\", \"Obsidian\", \"Coda\"],\n  \"extractCitations\": false,\n  \"analyzeSentiment\": false,\n  \"trackingId\": \"notion-productivity\",\n  \"useWebSearch\": true,\n  \"maxPrompts\": 5\n}",
         "timeout": 3600,
         "memory": 512,
         "maxTotalChargeUsd": 3,

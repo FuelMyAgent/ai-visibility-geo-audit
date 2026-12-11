@@ -1,0 +1,23 @@
+# Changelog
+
+## 1.3.0 (2026-12-11)
+
+- The AI Citation Monitor and AI Brand Reach Checker Actors were retired on 2026-12-06 and merged into the AI Visibility Tracker. The plugin no longer calls them: the quick look, the standard check and the citation-level check are now one Actor with different inputs, and the full check adds sources gained and lost and a 0 to 100 GEO score.
+- Added raw answers from ChatGPT, Gemini and Google AI Mode with their cited sources (`ai-answers-scraper`), by country.
+- Added an agentic commerce readiness audit for online stores: UCP profile, ACP discovery file, Product JSON-LD, policies and crawl access (`agentic-commerce-readiness-index`).
+- Checked every Actor's inputs, limits and prices against its live Apify listing. The tracker's citation and sentiment add-ons now default to on, so the skills always send both flags; the Google AI Overview start fee is USD 0.006 and unreadable queries are not charged; the n8n weekly tracker template no longer sends the removed `webSearchResults` field.
+- Recomputed every reference cost: quick look about USD 0.25, standard check USD 2.41, full check USD 4.41.
+- If the plugin was connected before this version, disconnect and reconnect the `ai-visibility` server once so the new tools appear. A tracking history recorded with the retired Actors does not carry over.
+
+## 1.2.0 (2026-11-16)
+
+- Packaged for OpenAI Codex, Gemini CLI, GitHub Copilot and OpenCode.
+- Added n8n workflow templates for AI visibility tracking and GEO page audits.
+
+## 1.1.0 (2026-11-13)
+
+- Packaged for Grok and Hermes Agent.
+
+## 1.0.0 (2026-11-04)
+
+- First release: AI visibility rank tracking, citation monitoring, GEO content and AI readiness audits, Google AI Overviews and Reddit listening.

@@ -1,6 +1,6 @@
 # AI Visibility Tracker & GEO Audit inside Claude
 
-See how your brand shows up in AI answers without leaving Claude. Give it a brand and a category, and the plugin tells you whether **ChatGPT, Gemini, Perplexity and Claude** mention you, where you rank against competitors, which sources they cite instead of you, which Google searches show an AI Overview, and what to fix on your pages so the engines can cite them. This is generative engine optimization (GEO, also called AEO) with real engine answers, not estimates.
+See how your brand shows up in AI answers without leaving Claude. Give it a brand and a category, and the plugin tells you whether **ChatGPT, Gemini, Perplexity and Claude** mention you, where you rank against competitors, which sources they cite instead of you, what ChatGPT, Gemini and Google AI Mode actually answer, which Google searches show an AI Overview, and what to fix on your pages so the engines can cite them. This is generative engine optimization (GEO, also called AEO) with real engine answers, not estimates.
 
 It works in Claude chat, in Cowork and in Claude Code, and the same repository also installs as a native plugin in OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). You need no accounts with the AI engines; the model usage is included in each check's price. Checks run as pay-per-event Apify Actors on your own Apify account, and you only pay for checks that complete.
 
@@ -12,6 +12,8 @@ It works in Claude chat, in Cowork and in Claude Code, and the same repository a
 - "Audit acme.com for AI search. Is ClaudeBot blocked? Do we have llms.txt?"
 - "Why doesn't ChatGPT cite our pricing page? What should we change?"
 - "Which of these 20 searches trigger a Google AI Overview, and who does it cite?"
+- "Show me what ChatGPT, Gemini and Google AI Mode answer for 'best CRM for a small business' in Germany."
+- "Is our Shopify store ready for AI shopping agents? Check UCP, ACP and product schema."
 - "Where are people on Reddit asking for a tool like ours this month?"
 - "What would a weekly AI visibility report cost for 10 prompts on four engines?"
 
@@ -21,15 +23,19 @@ Claude builds a realistic prompt set in your buyers' words, shows it with the co
 
 | Question | Actor used | Per run | What you get |
 |---|---|---|---|
-| Do the engines name my brand in my category? | AI Brand Reach Checker | 4 engines | mentioned, cited, the sentence that mentioned you, competitors named, 0 to 100 score |
-| How do I rank per prompt and engine versus competitors? | AI Visibility Rank Tracker | up to 200 prompts × 4 engines | mentioned, position, share of voice, citations, run-over-run gained, lost, improved, declined |
-| Which sources do the engines cite, and is my site among them? | AI Citation Monitor | up to 200 prompts × 4 engines | cited URLs and domains per answer, your citation rate, citation leaderboard, citation gap |
+| Do the engines name my brand in my category? | AI Visibility Tracker, one prompt | 1 prompt × 4 engines | per engine: mentioned or not, the sentence that mentioned you, competitors named |
+| How do I rank per prompt and engine versus competitors? | AI Visibility Tracker, mention-only | up to 200 prompts × 4 engines | mentioned, position, share of voice, run-over-run gained, lost, improved, declined |
+| Which sources do the engines cite, and is my site among them? | AI Visibility Tracker with citation extraction | up to 200 prompts × 4 engines | cited URLs and domains per answer, your citation rate, citation leaderboard, citation gap, sources gained and lost, 0 to 100 GEO score with prioritized fixes |
+| What do the assistants actually answer? | AI Answers Scraper | up to 50 answers | the raw answer from ChatGPT, Gemini and Google AI Mode with cited sources, by country |
 | Is this page written so AI can answer from it? | GEO Content Auditor | up to 50 pages | 0 to 100 answerability score, five sub-scores, issues, quick wins, missing schema, suggested FAQ |
-| Can AI crawlers reach and read my site? | AI Readiness Auditor | up to 100 pages | robots rules for GPTBot, ChatGPT-User, Google-Extended, ClaudeBot and PerplexityBot, llms.txt, sitemap, JSON-LD, metadata, coded findings |
-| Which Google searches show an AI Overview, citing whom? | Google AI Overview Extractor | 25 queries | overview text, bullets, cited sources with domains |
-| Where do buyers ask for recommendations? | Reddit Buyer Intent Monitor | up to 500 posts | posts with a 0 to 100 buyer-intent score, matched phrases and brands |
+| Can AI crawlers reach and read my site? | AI SEO Audit (`ai-readiness-auditor`) | up to 100 pages | robots rules for GPTBot, ChatGPT-User, Google-Extended, ClaudeBot and PerplexityBot, llms.txt, sitemap, Markdown for agents, JSON-LD, metadata, coded findings |
+| Can AI shopping agents read and buy from my store? | Agentic Commerce Readiness Audit | up to 20 stores | 100-point score across UCP, ACP, product schema, trust and technical access, 37 checks, top fixes |
+| Which Google searches show an AI Overview, citing whom? | Google AI Overview Checker | 25 queries | overview text, bullets, sections, cited sources with domains |
+| Where do buyers ask for recommendations? | Reddit Buyer Intent & Brand Monitor | up to 500 posts | posts with a 0 to 100 buyer-intent score, matched phrases and brands |
 
-Engines checked: Perplexity, ChatGPT, Claude and Gemini, each through a fixed model with live web search. Not covered: Google AI Mode, Bing Copilot, Grok, paid-tier models, personalized answers, and historical data before your first run.
+Engines scored for mentions, rank and citations: Perplexity, ChatGPT, Claude and Gemini, each through a fixed model with live web search. Raw answers are also available from ChatGPT, Gemini and Google AI Mode as a signed-out visitor sees them. Not covered: Bing Copilot, Grok, paid-tier models, personalized answers, and historical data before your first run.
+
+Two earlier Actors, AI Citation Monitor and AI Brand Reach Checker, were retired on 2026-12-06 and their features moved into the AI Visibility Tracker. This plugin no longer calls them; history recorded with them does not carry over, so the first run after updating starts a new baseline.
 
 ## How to set it up
 
@@ -129,7 +135,7 @@ hermes plugins enable ai-visibility-geo-audit
 The package declares the ai-visibility server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
 
 ```bash
-hermes mcp add ai-visibility --auth oauth --url "https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-citation-monitor,muhammadafzal/ai-brand-reach-checker,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor"
+hermes mcp add ai-visibility --auth oauth --url "https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-answers-scraper,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/agentic-commerce-readiness-index,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor"
 ```
 
 Hermes opens Apify's consent page in your browser. After you allow access it lists the server's tools (the seven Actors plus the run, dataset and record tools); press Enter to enable them all. `hermes mcp test ai-visibility` confirms the connection, and `hermes mcp login ai-visibility` signs in again later if the access is ever revoked.
@@ -147,7 +153,7 @@ npx skills add afzalbuilds/ai-visibility-geo-audit -a opencode -g
 ```
 
 ```bash
-opencode mcp add ai-visibility --url "https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-citation-monitor,muhammadafzal/ai-brand-reach-checker,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor"
+opencode mcp add ai-visibility --url "https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-answers-scraper,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/agentic-commerce-readiness-index,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor"
 ```
 
 ```bash
@@ -174,7 +180,7 @@ For the `/ai-visibility`, `/geo-audit` and `/aio-check` commands and the geo-rep
 Any MCP client can use the Actors directly by adding this URL as a remote (streamable HTTP) server with OAuth:
 
 ```
-https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-citation-monitor,muhammadafzal/ai-brand-reach-checker,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor
+https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-answers-scraper,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/agentic-commerce-readiness-index,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor
 ```
 
 ## n8n workflow templates
@@ -183,23 +189,23 @@ Two ready-made n8n workflows use the same Actors: a weekly AI visibility tracker
 
 ## Pricing
 
-The plugin itself is free. Each check is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-11-13; paid Apify plans get a discount of up to 20 percent, and failed checks are never charged.
+The plugin itself is free. Each check is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-12-11; paid Apify plans get a discount of up to 20 percent, and failed checks are never charged.
 
 | Actor | Per result | Per run start | Example |
 |---|---|---|---|
-| AI Brand Reach Checker | USD 0.050 per engine | USD 0.005 | 4 engines: USD 0.21 |
-| AI Visibility Rank Tracker | USD 0.060 per prompt and engine (plus USD 0.050 each for optional citation extraction and sentiment) | USD 0.010 | 10 prompts × 4 engines: USD 2.41 |
-| AI Citation Monitor | USD 0.050 per prompt and engine | USD 0.010 | 10 prompts × 4 engines: USD 2.01 |
+| AI Visibility Tracker | USD 0.060 per prompt and engine; plus USD 0.050 per check for citation extraction; plus USD 0.050 per check that mentions the brand for sentiment | USD 0.010 | 10 prompts × 4 engines: USD 2.41 mention-only, USD 4.41 with citations |
+| AI Answers Scraper | USD 0.007 per answer | USD 0.010 | 10 prompts × 3 assistants: USD 0.22 |
 | GEO Content Auditor | USD 0.050 per page | USD 0.006 | 10 pages: USD 0.51 |
-| AI Readiness Auditor | USD 0.050 per page | USD 0.006 | 10 pages: USD 0.51 |
-| Google AI Overview Extractor | USD 0.005 per query | USD 0.0125 | 25 queries: USD 0.14 |
-| Reddit Buyer Intent Monitor | USD 0.005 per post | USD 0.006 | 50 posts: USD 0.26 |
+| AI SEO Audit (`ai-readiness-auditor`) | USD 0.050 per page | USD 0.006 | 10 pages: USD 0.51 |
+| Agentic Commerce Readiness Audit | USD 0.020 per store | USD 0.006 | 1 store: USD 0.03 |
+| Google AI Overview Checker | USD 0.005 per query | USD 0.006 | 25 queries: USD 0.13 |
+| Reddit Buyer Intent & Brand Monitor | USD 0.005 per post | USD 0.006 | 50 posts: USD 0.26 |
 
-A standard report (rank tracker plus citation monitor, 10 prompts on four engines) is about USD 4.42. Before anything over USD 0.50, Claude shows the estimate and asks. Ask "what will this cost" to get an estimate without running anything. Free Apify accounts are capped at 20 result rows per run on the rank tracker, citation monitor and content auditor.
+A quick yes/no look (one prompt on four engines) is about USD 0.25, a standard check (10 prompts on four engines, mention-only) about USD 2.41, and a full report with citations and the GEO score about USD 4.41. The tracker's citation and sentiment add-ons are on by default when you run the Actor yourself; the plugin turns them on only when you ask for citations or sentiment. Before anything over USD 0.50, Claude shows the estimate and asks. Ask "what will this cost" to get an estimate without running anything. Free Apify accounts have been capped at 20 result rows per run on the tracker and the content auditor (seen on 2026-11-04).
 
 ## Data and privacy
 
-- The brand names, domains, competitor names, prompts, URLs and search terms you give Claude are sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors send the prompts to the AI engines through the Actor owner's model access, fetch your public pages, load Google results pages, or search public Reddit.
+- The brand names, domains, competitor names, prompts, URLs and search terms you give Claude are sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors send the prompts to the AI engines through the Actor owner's model access or ask the assistants as a signed-out visitor, fetch your public pages and store pages, load Google results pages, or search public Reddit.
 - Results (AI answers, cited URLs, audit scores, public Reddit posts) are stored in your Apify account's datasets for your plan's retention period, where you can download them as CSV, Excel or JSON. The plugin stores nothing itself and sends nothing to any other service.
 - Reddit results contain public posts with the author's username. Claude shows usernames only when you ask.
 - You authorize Apify through OAuth in the plugin's Connectors tab. The plugin itself holds no Apify account details.
@@ -209,23 +215,25 @@ A standard report (rank tracker plus citation monitor, 10 prompts on four engine
 
 **Do I need ChatGPT, Gemini, Perplexity or Claude accounts?** No. Each Actor queries the engines through fixed models that the Actor owner pays for; the cost is inside the per-check price.
 
-**Are the answers the same as what a user sees in the ChatGPT app?** Close, but not identical. The Actors use the engines' developer models with live web search, without personal history or location. Treat results as a representative sample and compare trends across runs, not single answers.
+**Are the answers the same as what a user sees in the ChatGPT app?** Close, but not identical. The tracker uses the engines' developer models with live web search, without personal history or location. Treat results as a representative sample and compare trends across runs, not single answers. To read the answer a signed-out visitor gets from ChatGPT, Gemini or Google AI Mode in a given country, ask for the raw answers (USD 0.007 each).
 
-**How many prompts should I track?** Ten prompts on four engines is the standard set and costs about USD 2.41 per run. Keep the same prompts, competitors and tracking id every week so the gained and lost counts mean something.
+**What happened to the citation monitor and the brand reach checker?** Both were merged into the AI Visibility Tracker on 2026-12-06. Citations, the citation gap and the quick brand check now come from the tracker, in one run instead of two.
+
+**How many prompts should I track?** Ten prompts on four engines is the standard set and costs about USD 2.41 per run, or about USD 4.41 with citations. Keep the same prompts, competitors and tracking id every week so the gained and lost counts mean something.
 
 **Why does my brand show as mentioned when the answer was about something else?** Mention matching is plain text matching. For a brand whose name is a common word, Claude reads the mention context and can rerun with the full product name.
 
 **Can I schedule a weekly report?** In Claude Code or Cowork, ask the geo-report-writer agent to run your saved prompt set and write a dated report with changes versus last time. For unattended schedules, create an Apify schedule for the Actor in Apify Console with the same input.
 
-**What if Google shows a verification page?** The AI Overview extractor reports that query as blocked, not as "no AI Overview", and Claude offers to retry later. Blocked queries are still charged at USD 0.005.
+**What if Google shows a verification page?** The AI Overview checker leaves that query out of the results and lists it in the run summary, so Claude reports it as "could not be checked", not as "no AI Overview", and offers to retry later. Queries that could not be checked are not charged.
 
 **Is this an official tool of OpenAI, Google, Perplexity or Reddit?** No. This plugin and the Actors are independent and not affiliated with them. Engine answers and Google pages are quoted as returned.
 
 ## Skills and commands in this plugin
 
-- **ai-visibility-check**: brand mentions, rank, share of voice and citations across the four engines, with a prompt-set design guide.
-- **geo-site-audit**: content answerability and AI crawler readiness audits merged into one fix list.
-- **ai-overview-check**: Google AI Overview triggers and sources, plus Reddit buyer-intent listening.
+- **ai-visibility-check**: brand mentions, rank, share of voice, citations and the GEO score across the four engines, raw ChatGPT, Gemini and Google AI Mode answers, with a prompt-set design guide.
+- **geo-site-audit**: content answerability and AI crawler readiness audits merged into one fix list, plus an agentic commerce readiness audit for online stores.
+- **ai-overview-check**: Google AI Overview triggers and sources, Google AI Mode answers, plus Reddit buyer-intent listening.
 - **ai-visibility-cost-estimate**: estimate the Apify cost before running.
 - **/ai-visibility-geo-audit:ai-visibility**, **/ai-visibility-geo-audit:geo-audit** and **/ai-visibility-geo-audit:aio-check** commands (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode).
 - **geo-report-writer** agent (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode): runs a saved prompt set and writes a dated report with changes.
@@ -234,6 +242,6 @@ Codex and Hermes Agent load the skills and the ai-visibility server only; there,
 
 ## Source and support
 
-Source: https://github.com/afzalbuilds/ai-visibility-geo-audit. Issues and feature requests: https://github.com/afzalbuilds/ai-visibility-geo-audit/issues. The Actors are published on Apify Store by Imzlab Technologies under the `muhammadafzal` account.
+Source: https://github.com/afzalbuilds/ai-visibility-geo-audit. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/afzalbuilds/ai-visibility-geo-audit/issues. The Actors are published on Apify Store by Imzlab Technologies under the `muhammadafzal` account.
 
-Last verified: 2026-11-16. Checked with the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27.
+Actor inputs, limits and prices last checked against Apify Store on 2026-12-11. Apps last verified: 2026-11-16. Checked with the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27.

@@ -1,8 +1,8 @@
 {
   "name": "ai-visibility-geo-audit",
   "displayName": "AI Visibility Tracker & GEO Audit",
-  "version": "1.2.0",
-  "description": "See whether ChatGPT, Gemini, Perplexity and Claude mention and cite your brand, how you rank against competitors, which Google searches show an AI Overview, and what to fix on your pages to get cited. Pay per check on your Apify account.",
+  "version": "1.3.0",
+  "description": "See whether ChatGPT, Gemini, Perplexity and Claude mention and cite your brand, how you rank against competitors, what Google AI Overviews and AI Mode answer, and what to fix on your pages or store to get cited. Pay per check on your Apify account.",
   "author": {
     "name": "Imzlab Technologies",
     "email": "info@imzlab.com",
@@ -21,9 +21,12 @@
     "chatgpt mentions",
     "perplexity citations",
     "ai overview",
+    "google ai mode",
     "share of voice",
+    "geo score",
     "llms.txt",
     "content audit",
+    "agentic commerce",
     "seo",
     "marketing",
     "apify"
