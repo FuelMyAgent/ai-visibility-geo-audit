@@ -1,10 +1,10 @@
 {
   "name": "imzlab-ai-visibility",
   "owner": {
-    "name": "Imzlab Technologies",
-    "email": "info@imzlab.com"
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
   },
-  "description": "Imzlab Technologies plugins for Claude: AI visibility tracking and GEO audits.",
+  "description": "FuelMyAgent plugins for Claude: AI visibility tracking and GEO audits.",
   "plugins": [
     {
       "name": "ai-visibility-geo-audit",

@@ -1,7 +1,7 @@
 {
   "name": "imzlab-ai-visibility",
   "interface": {
-    "displayName": "Imzlab Technologies"
+    "displayName": "FuelMyAgent"
   },
   "plugins": [
     {

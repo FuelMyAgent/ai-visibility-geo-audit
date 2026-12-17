@@ -1,13 +1,13 @@
 {
   "name": "ai-visibility-geo-audit",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "See whether ChatGPT, Gemini, Perplexity and Claude mention and cite your brand, how you rank against competitors, what Google AI Overviews and AI Mode answer, and what to fix on your pages or store to get cited. Pay per check on your Apify account.",
   "author": {
-    "name": "Imzlab Technologies",
-    "email": "info@imzlab.com"
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
   },
-  "homepage": "https://github.com/afzalbuilds/ai-visibility-geo-audit#readme",
-  "repository": "https://github.com/afzalbuilds/ai-visibility-geo-audit",
+  "homepage": "https://github.com/FuelMyAgent/ai-visibility-geo-audit#readme",
+  "repository": "https://github.com/FuelMyAgent/ai-visibility-geo-audit",
   "license": "MIT",
   "keywords": [
     "ai visibility",

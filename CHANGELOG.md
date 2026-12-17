@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (2026-12-17)
+
+- The repository moved to the FuelMyAgent organization: https://github.com/FuelMyAgent/ai-visibility-geo-audit. GitHub redirects the old afzalbuilds address, so existing installs and clones keep working. The install commands in the README now use `FuelMyAgent/ai-visibility-geo-audit`. The marketplace name is unchanged, so the install id is still `ai-visibility-geo-audit@imzlab-ai-visibility`.
+- The author and contact in every manifest are now FuelMyAgent, info@fuelmyagent.com and https://fuelmyagent.com, and the privacy, terms and support links point to fuelmyagent.com.
+
 ## 1.3.0 (2026-12-11)
 
 - The AI Citation Monitor and AI Brand Reach Checker Actors were retired on 2026-12-06 and merged into the AI Visibility Tracker. The plugin no longer calls them: the quick look, the standard check and the citation-level check are now one Actor with different inputs, and the full check adds sources gained and lost and a 0 to 100 GEO score.
