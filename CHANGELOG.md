@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2 (2026-12-23)
+
+- Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install ai-visibility-geo-audit --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `ai-visibility-geo-audit@imzlab-ai-visibility` keeps working and updating. To switch, first run `claude plugin marketplace remove imzlab-ai-visibility`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.
+- The skills, the agent and the manifests now name FuelMyAgent as the publisher everywhere.
+- Corrected install commands in the README: Grok Build needs `--trust` and installs nothing without it, Qwen Code no longer asks you to pick the plugin from a list, and Factory Droid gets the marketplace name it knows. Hermes Agent now installs and enables the plugin with one command.
+
 ## 1.3.1 (2026-12-17)
 
 - The repository moved to the FuelMyAgent organization: https://github.com/FuelMyAgent/ai-visibility-geo-audit. GitHub redirects the old afzalbuilds address, so existing installs and clones keep working. The install commands in the README now use `FuelMyAgent/ai-visibility-geo-audit`. The marketplace name is unchanged, so the install id is still `ai-visibility-geo-audit@imzlab-ai-visibility`.

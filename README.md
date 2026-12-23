@@ -39,8 +39,18 @@ Two earlier Actors, AI Citation Monitor and AI Brand Reach Checker, were retired
 
 ## How to set it up
 
-1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install ai-visibility-geo-audit@imzlab-ai-visibility` after adding the marketplace `FuelMyAgent/ai-visibility-geo-audit`.
-2. Open the plugin's **Connectors** tab and connect the **ai-visibility** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the seven Actors above, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try a brand check without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one Imzlab runs.
+1. Install the plugin. In Claude Code (2.1.292 or newer), one command adds the FuelMyAgent marketplace and installs it:
+
+   ```bash
+   claude plugin install ai-visibility-geo-audit --marketplace FuelMyAgent/fuelmyagent
+   ```
+
+   On an older version, run `claude plugin marketplace add FuelMyAgent/fuelmyagent`, then `claude plugin install ai-visibility-geo-audit@fuelmyagent`. Claude Code downloads plugins with Git, so Git must be installed.
+
+   If you installed the plugin earlier from this repository, remove that copy first so it does not load twice; the [changelog](CHANGELOG.md) has the command.
+
+   In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=ai-visibility-geo-audit). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
+2. Open the plugin's **Connectors** tab and connect the **ai-visibility** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the seven Actors above, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try a brand check without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
 3. Ask Claude about your brand.
 
 In Claude Code, `/mcp` shows the connection state, and `/ai-visibility-geo-audit:ai-visibility <brand> <category> <competitors>`, `/ai-visibility-geo-audit:geo-audit <url>` and `/ai-visibility-geo-audit:aio-check <search terms>` run the checks directly.
@@ -69,11 +79,11 @@ Checked on 2026-11-16: the plugin installs, and its skills and server load, in C
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add FuelMyAgent/ai-visibility-geo-audit
+codex plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-codex plugin add ai-visibility-geo-audit@imzlab-ai-visibility
+codex plugin add ai-visibility-geo-audit@fuelmyagent
 ```
 
 ```bash
@@ -90,16 +100,16 @@ gemini extensions install https://github.com/FuelMyAgent/ai-visibility-geo-audit
 
 When Gemini CLI first connects to the ai-visibility server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth ai-visibility` inside Gemini CLI. The extension adds the skills, the `/ai-visibility`, `/geo-audit` and `/aio-check` commands and the geo-report-writer subagent. Update it later with `gemini extensions update ai-visibility-geo-audit`.
 
-Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/ai-visibility-geo-audit`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/ai-visibility-geo-audit:ai-visibility-geo-audit`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add FuelMyAgent/ai-visibility-geo-audit
+copilot plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-copilot plugin install ai-visibility-geo-audit@imzlab-ai-visibility
+copilot plugin install ai-visibility-geo-audit@fuelmyagent
 ```
 
 In a Copilot CLI session, run `/mcp auth ai-visibility` to sign in to Apify. The plugin adds the skills, the `/ai-visibility`, `/geo-audit` and `/aio-check` commands, the geo-report-writer agent and the ai-visibility server.
@@ -109,10 +119,10 @@ In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plug
 ### Grok Build
 
 ```bash
-grok plugin install FuelMyAgent/ai-visibility-geo-audit
+grok plugin install FuelMyAgent/ai-visibility-geo-audit --trust
 ```
 
-Grok asks you to confirm that you trust the plugin; its ai-visibility server stays off until you do. Then open `/mcps`, select **ai-visibility** and press `i` to sign in to Apify. Ask Grok about your brand.
+`--trust` confirms that you trust the plugin; without it, Grok installs nothing. Then open `/mcps`, select **ai-visibility** and press `i` to sign in to Apify. Ask Grok about your brand.
 
 ### Grok Bot and Cursor
 
@@ -125,11 +135,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/ai-visibility-geo-audit --no-enable
-```
-
-```bash
-hermes plugins enable ai-visibility-geo-audit
+hermes plugins install FuelMyAgent/ai-visibility-geo-audit --enable
 ```
 
 The package declares the ai-visibility server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -169,8 +175,8 @@ For the `/ai-visibility`, `/geo-audit` and `/aio-check` commands and the geo-rep
 | Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/ai-visibility-geo-audit` |
 | Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/ai-visibility-geo-audit` |
 | Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/ai-visibility-geo-audit` |
-| Factory Droid | `droid plugin marketplace add FuelMyAgent/ai-visibility-geo-audit`, then `droid plugin install ai-visibility-geo-audit@imzlab-ai-visibility --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/ai-visibility-geo-audit`, then enable the plugin in `/plugins` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/fuelmyagent`, then `droid plugin install ai-visibility-geo-audit@fuelmyagent --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/fuelmyagent`, then enable the plugin in `/plugins` |
 | JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/ai-visibility-geo-audit`, then `/extensions install ai-visibility-geo-audit` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/ai-visibility-geo-audit`, run `/reload-plugins`, then `/mcp login ai-visibility` |
 | Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/ai-visibility-geo-audit` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |

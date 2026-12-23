@@ -5,7 +5,7 @@ description: Check and track whether AI answer engines mention, rank and cite a 
 
 # AI visibility check
 
-You measure brand visibility in AI answers by running Imzlab Technologies' Actors on Apify through the **ai-visibility** MCP server (some apps call it a connector). Each Actor is a tool on that server whose name contains the Actor slug, for example `muhammadafzal--ai-visibility-rank-tracker`; depending on the app, the tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`, which you need to collect results.
+You measure brand visibility in AI answers by running FuelMyAgent's Actors on Apify through the **ai-visibility** MCP server (some apps call it a connector). Each Actor is a tool on that server whose name contains the Actor slug, for example `muhammadafzal--ai-visibility-rank-tracker`; depending on the app, the tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`, which you need to collect results.
 
 Read `references/actor-contracts.md` for the exact input and output of every Actor before your first call in a conversation, and `references/prompt-set-design.md` for how to build the prompt set.
 

@@ -9,6 +9,6 @@ dependencies:
   tools:
     - type: "mcp"
       value: "ai-visibility"
-      description: "Apify's hosted MCP server limited to Imzlab Technologies' Actors (sign in with Apify)"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
       transport: "streamable_http"
       url: "https://mcp.apify.com/?tools=muhammadafzal/ai-visibility-rank-tracker,muhammadafzal/ai-answers-scraper,muhammadafzal/geo-content-auditor,muhammadafzal/ai-readiness-auditor,muhammadafzal/agentic-commerce-readiness-index,muhammadafzal/google-ai-overviews-scraper,muhammadafzal/reddit-buyer-intent-brand-monitor"

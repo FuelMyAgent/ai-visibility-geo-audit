@@ -1,6 +1,6 @@
 # AI Visibility Tracker & GEO Audit
 
-This extension checks how ChatGPT, Gemini, Perplexity and Claude mention and cite a brand, reads raw ChatGPT, Gemini and Google AI Mode answers, finds Google AI Overviews and audits pages and stores for AI search, with Imzlab Technologies' Actors on Apify, through the `ai-visibility` MCP server. The full instructions live in the extension's skills. Activate the matching skill before you call any of the server's tools:
+This extension checks how ChatGPT, Gemini, Perplexity and Claude mention and cite a brand, reads raw ChatGPT, Gemini and Google AI Mode answers, finds Google AI Overviews and audits pages and stores for AI search, with FuelMyAgent's Actors on Apify, through the `ai-visibility` MCP server. The full instructions live in the extension's skills. Activate the matching skill before you call any of the server's tools:
 
 - `ai-visibility-check`: brand mentions, rank, share of voice, citations and the GEO score, plus raw ChatGPT, Gemini and Google AI Mode answers.
 - `geo-site-audit`: page answerability and AI crawler readiness as one fix list, plus store readiness for AI shopping agents.
