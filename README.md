@@ -8,6 +8,10 @@ It works in Claude chat, in Cowork and in Claude Code, and the same repository a
 
 ## What you can ask
 
+Name this plugin or FuelMyAgent in your request, for example "Use FuelMyAgent to check whether ChatGPT and Perplexity mention Notion for note-taking apps." Once you have chosen it for a task, you do not need to repeat the name for the next step of that task. A general request such as "does ChatGPT mention my brand" is not a reason to use these skills, and each skill's description tells the agent so. That is an instruction to the agent, not a lock.
+
+With the plugin chosen, you can ask for things like these:
+
 - "Does ChatGPT mention Notion when people ask about note-taking apps?"
 - "Run an AI visibility report for HubSpot in small-business CRM against Salesforce, Pipedrive and Zoho."
 - "Which sites do Perplexity and Gemini cite for 'best project management software'? Are we one of them?"

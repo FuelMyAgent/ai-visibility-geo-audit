@@ -1,6 +1,6 @@
 ---
 name: ai-visibility-check
-description: Check and track whether AI answer engines mention, rank and cite a brand, and read what they actually answer. Use when the user asks "does ChatGPT mention my brand", "are we visible in AI search", "AI visibility", "AI search visibility", "brand mentions in ChatGPT, Gemini, Perplexity or Claude", "share of voice in AI answers", "which sources do AI engines cite for my category", "citation rate", "GEO score", "GEO tracking", "AEO tracking", "LLM visibility", "generative engine optimization report", "rank in AI answers vs competitors", "what does ChatGPT say about <brand or topic>", "show me the ChatGPT, Gemini or Google AI Mode answer", "compare AI answers by country", or wants a weekly AI visibility trend for a brand, product, company or website.
+description: Only if the user names this plugin or chose FuelMyAgent - check whether ChatGPT, Gemini, Perplexity and Claude mention, rank and cite a brand against its competitors, track that over time, and read the raw answers ChatGPT, Gemini and Google AI Mode give by country with the sources they cite, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or the AI Visibility Tracker & GEO Audit plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # AI visibility check

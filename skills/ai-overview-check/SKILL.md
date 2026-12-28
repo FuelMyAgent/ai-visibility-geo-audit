@@ -1,6 +1,6 @@
 ---
 name: ai-overview-check
-description: Find which Google searches show an AI Overview, what it says and which sources it cites, read Google AI Mode answers, and listen for buyer-intent conversations on Reddit. Use when the user asks "which searches trigger an AI Overview", "does Google show an AI Overview for X", "AI Overview sources", "SGE check", "what does Google AI Mode say about X", "AI Mode citations", "what does Google's AI say about my category", "where are buyers asking about <category> on Reddit", "Reddit mentions of my brand", "buyer intent posts", "social listening for AI visibility", or wants the Google and Reddit side of a GEO report.
+description: Only if the user names this plugin or chose FuelMyAgent - find which Google searches show an AI Overview, what it says and which sources it cites, read Google AI Mode answers, and find Reddit posts where buyers ask for recommendations or mention a brand, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or the AI Visibility Tracker & GEO Audit plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Google AI Overview, AI Mode and Reddit buyer-intent check

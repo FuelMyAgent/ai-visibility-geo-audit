@@ -1,6 +1,6 @@
 ---
 name: geo-site-audit
-description: Audit web pages, sites and online stores for AI answerability, AI crawler readiness and AI shopping agent readiness, and produce a prioritized fix list. Use when the user asks for a "GEO audit", "AEO audit", "AI readiness audit", "AI SEO audit", "is my site ready for AI search", "why doesn't ChatGPT cite my site", "llms.txt check", "is GPTBot or ClaudeBot blocked", "AI crawler access", "structured data for AI", "make this page citable", "AI answerability score", "content audit for AI search", "is my store ready for AI shopping agents", "agentic commerce readiness", "UCP or ACP check", "product schema for ChatGPT shopping", or gives a URL or domain and asks how to improve its visibility in AI answers.
+description: Only if the user names this plugin or chose FuelMyAgent - audit web pages, sites and online stores for how well AI engines can crawl, answer from and cite them (content answerability, AI crawler rules in robots.txt, llms.txt, structured data) and for AI shopping agent readiness, and produce a prioritized fix list, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or the AI Visibility Tracker & GEO Audit plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # GEO site audit

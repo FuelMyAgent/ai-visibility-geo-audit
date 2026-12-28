@@ -1,6 +1,6 @@
 ---
 name: ai-visibility-cost-estimate
-description: Estimate how much an AI visibility check, raw AI answer lookup, GEO audit, store readiness audit, AI Overview check or Reddit listening run will cost on Apify before running it. Use when the user asks "how much does the AI visibility check cost", "what will this GEO audit cost", "price per prompt", "price per page", "price per answer", "is it free", "how is this billed", "which option is cheapest", or asks about Apify credits, plans or charges for this plugin.
+description: Only if the user names this plugin or chose FuelMyAgent - estimate what an AI visibility check, raw answer lookup, site or store audit, AI Overview check or Reddit search with this plugin will cost on Apify, and compare its Actors' prices, before running anything. The Actors are paid services published by this plugin's author. Use when the user names FuelMyAgent or the AI Visibility Tracker & GEO Audit plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # AI visibility cost estimate
