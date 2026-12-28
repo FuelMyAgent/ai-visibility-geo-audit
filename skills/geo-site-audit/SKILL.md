@@ -7,6 +7,8 @@ description: Audit web pages, sites and online stores for AI answerability, AI c
 
 You audit pages with two Actors on the **ai-visibility** MCP server, which some apps call a connector (tool names `muhammadafzal--geo-content-auditor` and `muhammadafzal--ai-readiness-auditor`; an app may add a server prefix, use underscores in place of hyphens, or shorten them with a suffix, so match on the start of the slug), then merge their findings into one fix list. A third Actor, `muhammadafzal--agentic-commerce-readiness-index`, audits online stores for AI shopping agents. Read `../ai-visibility-check/references/actor-contracts.md` for the exact input and output of each before the first call in a conversation.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 | Actor | Looks at | Produces |
 |---|---|---|
 | `geo-content-auditor` | The content of each listed page: question headings, facts, entity clarity, FAQ, Q&A fit to target prompts | AI answerability score 0 to 100 with five sub-scores, issues, quick wins, missing schema types, suggested Q&A pairs |

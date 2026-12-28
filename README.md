@@ -4,6 +4,8 @@ See how your brand shows up in AI answers without leaving Claude. Give it a bran
 
 It works in Claude chat, in Cowork and in Claude Code, and the same repository also installs as a native plugin in OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). You need no accounts with the AI engines; the model usage is included in each check's price. Checks run as pay-per-event Apify Actors on your own Apify account, and you only pay for checks that complete.
 
+**The author of this plugin is paid when you use it.** The plugin is free, but every check or audit runs a paid Actor (a hosted tool) that this plugin's author publishes on Apify Store. The author is FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`. The author is paid for every run, and each run is billed to your own Apify account at the prices under [Pricing](#pricing).
+
 ## What you can ask
 
 - "Does ChatGPT mention Notion when people ask about note-taking apps?"
@@ -135,7 +137,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/ai-visibility-geo-audit --enable
+hermes plugins install ai-visibility-geo-audit --enable
 ```
 
 The package declares the ai-visibility server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -148,7 +150,7 @@ Hermes opens Apify's consent page in your browser. After you allow access it lis
 
 Every check is a paid Actor run on your Apify account, so the package marks the server `untrusted`: Hermes asks before each call and refuses them in unattended runs. Your own server entry replaces the package's entry, including that setting; add `trust: untrusted` under `mcp_servers.ai-visibility` in `~/.hermes/config.yaml` to keep the prompts.
 
-To install only one skill instead of the whole package: `hermes skills install FuelMyAgent/ai-visibility-geo-audit/skills/ai-visibility-check`. The ai-visibility server still has to be added as above.
+Installing by name gives you the version reviewed for the Hermes catalog. From version 1.3.3, its skills start only when you name this plugin or FuelMyAgent, or have already chosen it for the task.
 
 ### OpenCode
 
@@ -199,7 +201,7 @@ The plugin itself is free. Each check is billed by Apify on your account at the 
 
 | Actor | Per result | Per run start | Example |
 |---|---|---|---|
-| AI Visibility Tracker | USD 0.060 per prompt and engine; plus USD 0.050 per check for citation extraction; plus USD 0.050 per check that mentions the brand for sentiment | USD 0.010 | 10 prompts × 4 engines: USD 2.41 mention-only, USD 4.41 with citations |
+| AI Visibility Tracker | USD 0.060 per prompt and engine; plus USD 0.050 per check for citation extraction; plus USD 0.050 per check that mentions the brand for sentiment. Since 2026-12-20 also one combined brand report of up to 5 checks for USD 0.200, in place of the per-check prices | USD 0.010 | 10 prompts × 4 engines: USD 2.41 mention-only, USD 4.41 with citations |
 | AI Answers Scraper | USD 0.007 per answer | USD 0.010 | 10 prompts × 3 assistants: USD 0.22 |
 | GEO Content Auditor | USD 0.050 per page | USD 0.006 | 10 pages: USD 0.51 |
 | AI SEO Audit (`ai-readiness-auditor`) | USD 0.050 per page | USD 0.006 | 10 pages: USD 0.51 |
@@ -248,6 +250,6 @@ Codex and Hermes Agent load the skills and the ai-visibility server only; there,
 
 ## Source and support
 
-Source: https://github.com/FuelMyAgent/ai-visibility-geo-audit. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/ai-visibility-geo-audit/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
+Source: https://github.com/FuelMyAgent/ai-visibility-geo-audit. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/ai-visibility-geo-audit/issues. All the Actors are published on Apify Store by this plugin's author, under the `muhammadafzal` account.
 
 Actor inputs, limits and prices last checked against Apify Store on 2026-12-11. Apps last verified: 2026-11-16. Checked with the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27.

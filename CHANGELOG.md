@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.3 (2026-12-28)
+
+- The README and every skill now say who is paid: the author of this plugin publishes the paid Actors on Apify and is paid for every run.
+- The README's price table now lists the AI Visibility Tracker's combined brand report, available since 2026-12-20: USD 0.200 for up to 5 checks, in place of the per-check prices.
+- Hermes Agent: the README installs the plugin by its catalog name, which gives you the version reviewed for the Hermes catalog.
+
 ## 1.3.2 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install ai-visibility-geo-audit --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `ai-visibility-geo-audit@imzlab-ai-visibility` keeps working and updating. To switch, first run `claude plugin marketplace remove imzlab-ai-visibility`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.

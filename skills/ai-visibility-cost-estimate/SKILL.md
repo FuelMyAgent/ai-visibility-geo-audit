@@ -7,6 +7,8 @@ description: Estimate how much an AI visibility check, raw AI answer lookup, GEO
 
 Prices are in `../ai-visibility-check/references/actor-contracts.md` (FREE-tier Apify Store prices, verified 2026-12-11). Use that file as the single source; do not quote other numbers.
 
+The paid Actors priced here are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 ## How billing works (explain in two or three sentences when asked)
 
 The plugin is free. Each Actor is a pay-per-event Actor on Apify Store, billed to the user's own Apify account: one event per result row (a prompt checked on one engine, an AI answer, a page audited, a store audited, a Google query, a Reddit post) plus a small start event per run. The rank tracker has two optional add-on events per check, citation extraction and sentiment. The AI model usage behind the checks is included in the event price, so the user needs no AI accounts. Checks that fail are not charged. Free Apify accounts include monthly usage credit; paid plans get tiered discounts of up to 20 percent.

@@ -7,6 +7,8 @@ description: Find which Google searches show an AI Overview, what it says and wh
 
 Three Actors on the **ai-visibility** MCP server (some apps call it a connector) cover this: `muhammadafzal--google-ai-overviews-scraper` (one row per Google query), `muhammadafzal--ai-answers-scraper` with its `googleAiMode` assistant (one row per Google AI Mode answer) and `muhammadafzal--reddit-buyer-intent-brand-monitor` (one row per Reddit post). Depending on the app, a tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug. Read `../ai-visibility-check/references/actor-contracts.md` for their exact input and output before the first call in a conversation.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 Why they belong together: AI Overviews and AI answer engines cite the same kind of sources, and Reddit threads are among the most cited. Knowing which searches show an Overview, which domains it cites, and where buyers ask for recommendations tells the user where to earn a mention.
 
 An AI Overview is the summary box on a normal Google results page; AI Mode is Google's separate conversational search. Use the AI Overview checker for "does this search show an Overview"; use the AI Mode section below when the user names AI Mode or wants Google's full AI answer to a question.

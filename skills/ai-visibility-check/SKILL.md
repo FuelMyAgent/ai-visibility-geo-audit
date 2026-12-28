@@ -7,6 +7,8 @@ description: Check and track whether AI answer engines mention, rank and cite a 
 
 You measure brand visibility in AI answers by running FuelMyAgent's Actors on Apify through the **ai-visibility** MCP server (some apps call it a connector). Each Actor is a tool on that server whose name contains the Actor slug, for example `muhammadafzal--ai-visibility-rank-tracker`; depending on the app, the tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`, which you need to collect results.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 Read `references/actor-contracts.md` for the exact input and output of every Actor before your first call in a conversation, and `references/prompt-set-design.md` for how to build the prompt set.
 
 One Actor does the measuring: `ai-visibility-rank-tracker` asks ChatGPT, Claude, Gemini and Perplexity each prompt and scores the answers. Pick the depth the user needs; each depth is the same Actor with different input:
