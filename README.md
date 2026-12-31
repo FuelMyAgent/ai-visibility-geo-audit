@@ -1,5 +1,13 @@
 # AI Visibility Tracker & GEO Audit inside Claude
 
+## Watch it run
+
+https://github.com/user-attachments/assets/721c7b38-a9a6-47e3-9692-96f1b73455e0
+
+**[ChatGPT SEO: Does AI Recommend Your Business? ($1 Check)](https://youtu.be/pOfccsgWg7Q)**: 6 minutes, also on YouTube.
+
+One recorded check from start to finish: ask ChatGPT, Claude, Gemini and Perplexity two customer questions about deep dish pizza in Chicago, see which places they name, trace the 27 web pages they link to, and get the fixes for one page. The checks were recorded on December 30, 2026 in Claude on the web, with this plugin and its MCP connector added. They cost about USD 1.00 at Apify's free-plan prices. The four AIs were asked through their developer models with live web search, not through the consumer apps.
+
 See how your brand shows up in AI answers without leaving Claude. Give it a brand and a category, and the plugin tells you whether **ChatGPT, Gemini, Perplexity and Claude** mention you, where you rank against competitors, which sources they cite instead of you, what ChatGPT, Gemini and Google AI Mode actually answer, which Google searches show an AI Overview, and what to fix on your pages so the engines can cite them. This is generative engine optimization (GEO, also called AEO) with real engine answers, not estimates.
 
 It works in Claude chat, in Cowork and in Claude Code, and the same repository also installs as a native plugin in OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). You need no accounts with the AI engines; the model usage is included in each check's price. Checks run as pay-per-event Apify Actors on your own Apify account, and you only pay for checks that complete.
