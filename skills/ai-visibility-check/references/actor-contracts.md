@@ -2,7 +2,7 @@
 
 Inputs, limits, dataset fields and prices were checked against each Actor's published input schema, dataset schema, price list and README on 2026-12-11. Notes marked "observed" come from live runs through this plugin on 2026-11-04. Prices are Apify Store pay-per-event prices on the FREE tier; paid Apify plans pay 2.5 to 20 percent less. Only results written to the dataset are charged, plus one start event per started GB of run memory (every Actor here starts with 512 MB or less, so one start event per run).
 
-All Actors belong to Apify user `muhammadafzal`. On the ai-visibility MCP server, the tool name is the Actor ID with `/` replaced by `--`, for example `muhammadafzal--ai-visibility-rank-tracker`. Some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug. Each tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
+All Actors belong to Apify user `muhammadafzal`. An Actor's own tool is named after the Actor ID with `/` replaced by `--`, for example `muhammadafzal--ai-visibility-rank-tracker` (some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug). Where no such tool exists, start the Actor with `call-actor`: `actor` is the full name `muhammadafzal/<slug>` and `input` is the input shown below. Either tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
 
 Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOptions`, never inside `input`.
 
@@ -13,7 +13,7 @@ Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOpt
 - AI answers change between runs and days. Report one run as a snapshot and only call something a trend after two or more runs with the same `trackingId` and the same prompt list.
 - A row whose `error` field is filled was not charged. Count it as "check failed", never as "not mentioned".
 - Free Apify accounts were capped at 20 result rows per run on the rank tracker and the content auditor (observed 2026-11-04; the current READMEs no longer state a cap). If exactly 20 rows come back from a larger request on a free account, treat it as that cap.
-- Always compute a cost from the prices in this file. A run response can include usage or cost fields (for example `usageTotalUsd`); those are Apify's internal platform usage and are far lower than the billed price, so never report them as the cost.
+- Always compute a cost from the prices in this file. A run response can include usage or cost fields (for example `usageTotalUsd`); those depend on the account and its plan, so never report them as the cost.
 
 ---
 
